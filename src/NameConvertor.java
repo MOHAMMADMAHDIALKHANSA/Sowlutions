@@ -61,8 +61,8 @@ public class NameConvertor {
         System.out.print("Pascal Case:     ");
         System.out.println(convertor.toPascalCase("hello_word"));
         System.out.print("Kebab Case:    ");
-        System.out.println(convertor.toKebabCase("hello word"));
+        System.out.println(convertor.toKebabCase("helloword"));
         System.out.print("Snake Case:    ");
-        System.out.println(convertor.toSnakeCase("hello word"));
+        System.out.println(convertor.toSnakeCase(null));
     }
 }

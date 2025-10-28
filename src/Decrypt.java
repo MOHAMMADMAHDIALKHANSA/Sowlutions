@@ -1,7 +1,12 @@
+import com.github.pemistahl.lingua.api.Language;
+import com.github.pemistahl.lingua.api.LanguageDetector;
+import com.github.pemistahl.lingua.api.LanguageDetectorBuilder;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Scanner;
 
 public class Decrypt {
@@ -13,7 +18,9 @@ public class Decrypt {
             System.err.println("Error: encrypted_data.txt not found.");
         }
     }
-
+    private static final LanguageDetector detector = LanguageDetectorBuilder.fromAllLanguages()
+            .withPreloadedLanguageModels()
+            .build();
     public static void findKey(String filename) throws FileNotFoundException {
         List<Integer> encryptedData = readEncryptedFile(filename);
         System.out.println("Beginning brute-force search...");
@@ -61,21 +68,10 @@ public class Decrypt {
     }
 
     private static boolean isPlausible(String text) {
-        int printableCount = 0;
-        int spaceCount = 0;
-
-        for (char c : text.toCharArray()) {
-            if ((c >= 32 && c <= 126)) {
-                printableCount++;
-                if (c == ' ') {
-                    spaceCount++;
-                }
-            }
+        if (text.trim().isEmpty()) {
+            return false;
         }
-
-        double printableRatio = (double) printableCount / text.length();
-        double spaceRatio = (double) spaceCount / text.length();
-
-        return printableRatio > 0.9 && spaceRatio > 0.05;
+        Optional<Language> detectedLanguage = Optional.of(detector.detectLanguageOf(text));
+        return detectedLanguage.isPresent() && detectedLanguage.get().equals(Language.ENGLISH);
     }
 }
