@@ -66,17 +66,11 @@ public class Queue<T> {
                 System.out.print(temp.data + " ");
                 temp = temp.next;
             }
-            System.out.println();
         }
     public static void main(String[] args) {
-            Queue<Integer> myQueue = new Queue<>();
             myQueue.enqueue(1);
             myQueue.enqueue(2);
-            myQueue.print();
             System.out.println(myQueue.is_empty());
-            System.out.println(myQueue.peek());
-            myQueue.print();
-            System.out.println(myQueue.dequeue());
             myQueue.print();
     }
 }
