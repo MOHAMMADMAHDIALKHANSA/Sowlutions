@@ -1,9 +1,13 @@
 public class NameConvertor {
     public String toCamelCase(String str) {
+        //make sure all letters are lower case to format them correctly
         str=str.toLowerCase();
+        //splitting on _ or space
         String[] arr = str.split("[_ ]");
         StringBuilder sb = new StringBuilder();
         String finalStr="";
+        //concatenating the string in the needed format with skipping the capitalization
+        // of the first word and capitalizing the second and so on
         for (int i=0; i<arr.length;i++) {
             if(i%2!=0) {
                 finalStr = finalStr + arr[i].substring(0, 1).toUpperCase() + arr[i].substring(1);
@@ -19,6 +23,7 @@ public class NameConvertor {
         str=str.toLowerCase();
         String[] arr = str.split("[_ ]");
         String finalStr="";
+        //concatenating the string in the needed format with capitalizing the first letter in every word
         for (String s : arr) {
             finalStr= finalStr+s.substring(0, 1).toUpperCase() + s.substring(1);;
         }
